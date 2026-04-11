@@ -3,13 +3,13 @@
    ============================================ */
 
 :root {
-  --gold: #c9a84c;
-  --gold-light: #e8d5a3;
-  --dark: #1a1a2e;
-  --darker: #12121f;
-  --accent: #16213e;
-  --text-light: #e0e0e0;
-  --text-muted: #a0a0b0;
+  --gold: #d4a855;
+  --gold-light: #f0dba8;
+  --dark: #0f1923;
+  --darker: #0a1118;
+  --accent: #162a3a;
+  --text-light: #dce4ec;
+  --text-muted: #8899aa;
   --white: #ffffff;
   --glass: rgba(255, 255, 255, 0.06);
   --glass-border: rgba(255, 255, 255, 0.1);
@@ -88,7 +88,7 @@ section { position: relative; }
   box-shadow: none !important;
 }
 .navbar.scrolled {
-  background: rgba(18, 18, 31, 0.95) !important;
+  background: rgba(10, 17, 24, 0.95) !important;
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   padding: 12px 0;
@@ -269,50 +269,200 @@ section { position: relative; }
   background: var(--dark);
 }
 
+/* Showcase wrapper */
+.gallery-showcase {
+  position: relative;
+}
+
+/* Featured image area */
+.gallery-featured {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
 .gallery-main-img {
   width: 100%;
-  height: 500px;
+  height: 560px;
   object-fit: cover;
+  display: block;
 }
 
-.gallery-caption {
-  background: linear-gradient(transparent, rgba(0,0,0,0.8)) !important;
-  text-align: left !important;
-  left: 0 !important;
-  right: 0 !important;
-  bottom: 0 !important;
-  padding: 40px 30px 24px !important;
+/* Dark vignette overlay on image */
+#galleryCarousel .carousel-item::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to bottom, rgba(18,18,31,0.15) 0%, transparent 40%, rgba(18,18,31,0.65) 100%),
+    linear-gradient(to right, rgba(18,18,31,0.3) 0%, transparent 50%);
+  pointer-events: none;
 }
-.gallery-caption h5 {
-  font-family: 'DM Sans', sans-serif;
-  font-size: 16px;
-  font-weight: 500;
+
+/* Overlay Info bar (location + counter) */
+.gallery-overlay-info {
+  position: absolute;
+  bottom: 60px;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  pointer-events: none;
+}
+
+.gallery-location-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px;
+  padding: 10px 20px;
   color: var(--white);
-  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+.gallery-location-badge i {
+  color: var(--gold);
+  font-size: 15px;
 }
 
-#galleryCarousel .carousel-control-prev,
-#galleryCarousel .carousel-control-next {
+.gallery-counter {
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50px;
+  padding: 10px 20px;
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+/* Progress bar at bottom of image */
+.gallery-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  z-index: 10;
+}
+.gallery-progress-bar {
+  height: 100%;
+  background: var(--gold);
+  transition: width 0.5s ease;
+  width: 10%;
+}
+
+/* Arrow controls */
+.gallery-controls {
+  position: absolute;
   top: 50%;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 16px;
   transform: translateY(-50%);
-  width: 44px;
-  height: 44px;
+  pointer-events: none;
 }
 
-.gallery-thumb {
-  width: 100%;
-  height: 90px;
-  object-fit: cover;
+.gallery-ctrl {
+  pointer-events: all;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--white);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
-  opacity: 0.6;
   transition: var(--transition);
-  border: 2px solid transparent;
+  opacity: 0.7;
 }
-.gallery-thumb:hover {
+.gallery-ctrl:hover {
+  opacity: 1;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--dark);
+  transform: scale(1.1);
+}
+
+/* Thumbnail strip */
+.gallery-thumbstrip {
+  margin-top: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.thumbstrip-track {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 6px 2px;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.thumbstrip-track::-webkit-scrollbar { display: none; }
+
+.thumbstrip-item {
+  flex: 0 0 auto;
+  width: 100px;
+  height: 70px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  position: relative;
+  transition: var(--transition);
+  opacity: 0.45;
+}
+.thumbstrip-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: var(--transition);
+}
+.thumbstrip-item:hover {
+  opacity: 0.85;
+  border-color: rgba(255,255,255,0.3);
+  transform: translateY(-3px);
+}
+.thumbstrip-item.active {
   opacity: 1;
   border-color: var(--gold);
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.35);
+  transform: translateY(-3px);
+}
+.thumbstrip-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 3px;
+  background: var(--gold);
+  border-radius: 2px;
 }
 
 /* ---- BUSINESS SECTION ---- */
@@ -610,8 +760,9 @@ section { position: relative; }
 @media (max-width: 991px) {
   .section-padding { padding: 70px 0; }
   .section-heading { font-size: 34px; }
-  .gallery-main-img { height: 350px; }
-  .gallery-thumb { height: 70px; }
+  .gallery-main-img { height: 400px; }
+  .thumbstrip-item { width: 85px; height: 60px; }
+  .gallery-overlay-info { padding: 0 20px; bottom: 50px; }
   .about-content { padding: 30px 0 0 0; }
   .about-img-wrapper img { height: 350px; }
   .contact-info-card { padding: 30px 0 0 0; }
@@ -622,8 +773,11 @@ section { position: relative; }
 @media (max-width: 767px) {
   .section-padding { padding: 50px 0; }
   .section-heading { font-size: 28px; }
-  .gallery-main-img { height: 260px; }
-  .gallery-thumb { height: 55px; }
+  .gallery-main-img { height: 280px; }
+  .thumbstrip-item { width: 72px; height: 50px; }
+  .gallery-location-badge { font-size: 12px; padding: 8px 14px; }
+  .gallery-counter { font-size: 11px; padding: 8px 14px; }
+  .gallery-ctrl { width: 40px; height: 40px; font-size: 14px; }
   .about-img-wrapper img { height: 280px; }
   .business-text-card { padding: 24px; }
   .contact-form-wrap { padding: 24px; }
@@ -635,5 +789,7 @@ section { position: relative; }
   .hero-title { font-size: 32px !important; }
   .section-heading { font-size: 24px; }
   .gallery-main-img { height: 200px; }
-  .gallery-thumb { height: 45px; }
+  .thumbstrip-item { width: 60px; height: 42px; }
+  .gallery-overlay-info { flex-direction: column; gap: 8px; bottom: 30px; align-items: flex-start; }
+  .gallery-ctrl { width: 34px; height: 34px; font-size: 12px; }
 }
